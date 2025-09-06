@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="styles.css" />
+  <title>Happy Birthday, My Love</title>
+</head>
+<body>
+  <!-- Kiss Alert -->
+  <div class="kiss-alert" id="kissAlert">
+    💋 Kiss muna 😘 💋
+  </div>
+
+  <!-- Lock Screen -->
+  <div class="lock-screen" id="lockScreen">
+    <h2>✨Enter the magic word to continue ✨</h2>
+    <input type="text" id="magicWordInput" placeholder="Type here..." />
+    <button onclick="checkMagicWord()">Unlock</button>
+    <p class="error" id="errorText"></p>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bg-music" loop>
+    <source src="music/SUGARCANE - Leonora (Official Lyric Video).mp3" type="audio/mp3" />
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Main Content -->
+  <div class="container" id="mainContent">
+    <section class="hero">
+      <h1>Happy Birthday, My Litol! 🎂</h1>
+      <p>Today we celebrate the amazing person you are. Even if I'm far away from you, I promise you'll never feel the distance. 💖</p>
+  <button onclick="openModalWithMessage()">Click Me</button>
+  <!-- Palangga Message Alert -->
+  <div class="palangga-alert" id="palanggaAlert">
+    Palangga kaayo tika 💖
+  </div>
+    </section>
+
+    <!-- Slideshow -->
+    <section class="slideshow">
+      <div class="slides">
+        <img src="images/photo1.jpg" class="slide" alt="Photo 1" />
+        <img src="images/photo2.jpg" class="slide" alt="Photo 2" />
+        <img src="images/photo3.jpg" class="slide" alt="Photo 3" />
+        <img src="images/photo4.jpg" class="slide" alt="Photo 4" />
+        <img src="images/photo5.jpg" class="slide" alt="Photo 5" />
+        <img src="images/photo6.jpg" class="slide" alt="Photo 6" />
+        <img src="images/photo7.jpg" class="slide" alt="Photo 7" />
+        <img src="images/photo8.jpg" class="slide" alt="Photo 8" />
+        <img src="images/photo9.jpg" class="slide" alt="Photo 9" />
+      </div>
+    </section>
+
+    <div class="dots-container">
+      <span class="dot" onclick="goToSlide(0)"></span>
+      <span class="dot" onclick="goToSlide(1)"></span>
+      <span class="dot" onclick="goToSlide(2)"></span>
+      <span class="dot" onclick="goToSlide(3)"></span>
+      <span class="dot" onclick="goToSlide(4)"></span>
+      <span class="dot" onclick="goToSlide(5)"></span>
+      <span class="dot" onclick="goToSlide(6)"></span>
+      <span class="dot" onclick="goToSlide(7)"></span>
+      <span class="dot" onclick="goToSlide(8)"></span>
+    </div>
+
+    <section class="footer">
+      <p>Me Reki loves you sm. ❤️</p>
+    </section>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h3>From My Heart to Yours 💌</h3>
+      <p>
+        First time celebrating your birthday with me!!! Maybe for now wala kaayo koy mahatag kay syempre wala pa kayko katigom jud. Pero promise mo bawi jud ko nimo. Sorry babe dili ko wealthy ha? Pasensya kaayo, pero mo bawi jud ko nimo puhon. Deserve nimo tanan ha? Paglimpay ugma, pag inom ug gusto ka. Basta ayaw uli ug naay samad ha? Palangga raba kaayo ko nimo niya ikaw dira dili ka mag amping. 🥂💖
+      </p>
+      <p>
+        Small things really matters to me. Samot nanang "Babe, ayaw gud pagutom kay ug gutom ka bisag unsa rana imong kan-on". SAKTO JUD KA AND THE MOMENT NA IMO NANG GIINGON KAY AYHA SAB NAA AKONG REALIZATION. Btw, thankyou sa patience babe. Dili nako ma imagine ug wala ka. Okay rana tanan imong ka-maldita ha? Sabton ko na kay lain pug laing tawo mo sabot nimo. Magpatay--- ayyy jokkkkiieeee. 
+      </p>
+      <p>Daghan kog gusto saimoha, labi na kung kinsa ka. Dilang kabalo mo update pero karon kay wow, improving kaayo siya. Iloveyousm babe. Dili jud nako ma-imagine na mag undang ta bisag 1week rata gakita oy! You mean a lot to me!!! Ang experience nako with you sa 1week? Never nakong na feel sa 1year. You made feel nga speacial kaayo ko ana nga moment and wala ko nabalaka slight kay basta naa ka btaw bisag sa kalsada kos IT matug. OKAY RA. </p>
+      <p>
+        Thankyou babe, promise. Dili ko kahatag gifts nimo ron. PERO NAA RAY ADLAW NA MAHATAG KO NA. Paabota lang please? Kabalo kong kapoy ang maghulat in general, pero dili pa nako mapugos karon. Salamat langga. Padayun ug kinsa ka karon. Mwa!
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

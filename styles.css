@@ -1,0 +1,432 @@
+.palangga-alert {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(120deg, #232946 60%, #1a1a2e 100%);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.8rem;
+  color: #ff4d6d;
+  z-index: 1002;
+  flex-direction: column;
+  animation: fadeIn 0.7s;
+  text-shadow: 0 4px 16px #e6394655, 0 1px 0 #232946;
+  letter-spacing: 2px;
+}
+  /* Reset */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #232946 100%);
+  color: #f7e9e3;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+  animation: bgPulse 10s infinite alternate;
+}
+
+/* Animated floating hearts background */
+.hearts-bg {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  opacity: 0.7;
+  animation: floatHeartBg 8s linear infinite;
+  will-change: transform, opacity;
+}
+
+.heart svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes floatHeartBg {
+  0% {
+    transform: translateY(100vh) scale(0.7) rotate(-10deg);
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.2) rotate(20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes bgPulse {
+  0% { background-position: 0% 50%; }
+ 100% { background-position: 100% 50%; }
+}
+
+
+
+.container {
+  max-width: 900px;
+  margin: 40px auto 0 auto;
+  padding: 20px;
+  text-align: center;
+  display: none;
+  background: rgba(34, 34, 51, 0.92);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(224, 122, 95, 0.10), 0 2px 8px rgba(0,0,0,0.18);
+  animation: fadeIn 1.2s;
+}
+
+    /* Hero Section */
+
+
+.hero {
+  padding: 60px 20px 50px 20px;
+  background: linear-gradient(120deg, #232946 60%, #1a1a2e 100%);
+  border-radius: 25px;
+  margin-bottom: 40px;
+  box-shadow: 0 12px 32px rgba(224, 122, 95, 0.10), 0 2px 8px rgba(0,0,0,0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, #e6394655 60%, transparent 100%);
+  z-index: 0;
+  animation: floatHeart 6s infinite alternate;
+}
+
+@keyframes floatHeart {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(30px) scale(1.1); }
+}
+
+
+
+.hero h1 {
+  font-size: 3.2rem;
+  color: #ff4d6d;
+  margin-bottom: 18px;
+  letter-spacing: 2px;
+  text-shadow: 0 4px 16px #e6394655, 0 1px 0 #232946;
+  position: relative;
+  z-index: 1;
+  animation: popIn 1.2s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.7); opacity: 0; }
+  80% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+
+
+.hero p {
+  font-size: 1.25rem;
+  color: #f7e9e3;
+  margin-bottom: 10px;
+  z-index: 1;
+  position: relative;
+  animation: fadeIn 2s;
+}
+
+
+
+.hero button {
+  margin-top: 22px;
+  padding: 12px 32px;
+  background: linear-gradient(90deg, #ff4d6d 60%, #e63946 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.15rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 16px #e6394633;
+  transition: background 0.3s, transform 0.2s;
+  z-index: 1;
+  position: relative;
+}
+
+.hero button:hover {
+  background: linear-gradient(90deg, #e63946 60%, #ff4d6d 100%);
+  transform: scale(1.07) rotate(-2deg);
+  box-shadow: 0 8px 24px #e6394644;
+}
+
+    /* Modal */
+
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1001;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: auto;
+  background: linear-gradient(120deg, #232946cc 0%, #1a1a2ecc 100%);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  animation: fadeIn 0.5s;
+}
+
+
+
+.modal-content {
+  background: linear-gradient(120deg, #232946 80%, #1a1a2e 100%);
+  border-radius: 18px;
+  padding: 38px 36px 32px 36px;
+  max-width: 600px;
+  max-height: 80vh;
+  text-align: left;
+  color: #f7e9e3;
+  box-shadow: 0 12px 32px #e6394633, 0 2px 8px rgba(0,0,0,0.18);
+  position: relative;
+  animation: popIn 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+  overflow-y: auto;
+}
+
+.modal-content p {
+  margin-bottom: 18px;
+  line-height: 1.7;
+}
+
+
+.modal-content h3 {
+  color: #ff4d6d;
+  margin-bottom: 18px;
+  font-size: 2rem;
+  text-shadow: 0 2px 8px #e6394633;
+}
+
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 30px;
+  color: #ff4d6d;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.close-btn:hover {
+  color: #e63946;
+  transform: scale(1.2) rotate(10deg);
+}
+
+    /* Slideshow Section */
+
+
+.slideshow {
+  position: relative;
+  width: 65%;
+  max-width: 420px;
+  height: 270px;
+  margin: 0 auto 28px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px #e6394622, 0 2px 8px rgba(0,0,0,0.18);
+  background: linear-gradient(120deg, #232946 80%, #1a1a2e 100%);
+  animation: fadeIn 1.5s;
+}
+
+.slides {
+  position: relative;
+  height: 100%;
+}
+
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(.68,-0.55,.27,1.55);
+  z-index: 1;
+  border-radius: 18px;
+  box-shadow: 0 4px 16px #e6394622;
+}
+
+
+
+.dots-container {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.dot {
+  height: 14px;
+  width: 14px;
+  margin: 0 7px;
+  background: linear-gradient(120deg, #39375b 60%, #232946 100%);
+  border-radius: 50%;
+  display: inline-block;
+  transition: background 0.4s, transform 0.2s;
+  cursor: pointer;
+  box-shadow: 0 2px 6px #e6394622;
+}
+
+.dot.active {
+  background: linear-gradient(120deg, #ff4d6d 60%, #e63946 100%);
+  transform: scale(1.2);
+  box-shadow: 0 4px 12px #e6394644;
+}
+
+
+
+.footer {
+  margin-top: 48px;
+  font-size: 1.3rem;
+  color: #ff4d6d;
+  text-shadow: 0 2px 8px #e6394633;
+  letter-spacing: 1px;
+  animation: fadeIn 2.5s;
+}
+
+
+
+.lock-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #232946 60%, #1a1a2e 100%);
+  text-align: center;
+  padding: 20px;
+  animation: fadeIn 1.2s;
+}
+
+
+.lock-screen h2 {
+  font-size: 2.2rem;
+  margin-bottom: 24px;
+  color: #ff4d6d;
+  text-shadow: 0 2px 8px #e6394633;
+}
+
+
+.lock-screen input[type="text"] {
+  padding: 12px;
+  width: 260px;
+  border: 2px solid #ff4d6d;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  font-size: 1.1rem;
+  background: #232946;
+  color: #ff4d6d;
+  box-shadow: 0 2px 8px #e6394622;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.lock-screen input[type="text"]:focus {
+  border: 2px solid #e63946;
+  box-shadow: 0 4px 16px #e6394633;
+}
+
+
+.lock-screen button {
+  padding: 12px 26px;
+  background: linear-gradient(90deg, #ff4d6d 60%, #e63946 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 16px #e6394633;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.lock-screen button:hover {
+  background: linear-gradient(90deg, #e63946 60%, #ff4d6d 100%);
+  transform: scale(1.07) rotate(-2deg);
+  box-shadow: 0 8px 24px #e6394644;
+}
+
+
+
+.error {
+  color: #ff4d6d;
+  margin-top: 12px;
+  font-weight: bold;
+  text-shadow: 0 2px 8px #e6394633;
+}
+
+
+
+.kiss-alert {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(120deg, #232946 60%, #1a1a2e 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3.2rem;
+  color: #ff4d6d;
+  z-index: 999;
+  display: none;
+  flex-direction: column;
+  animation: fadeIn 0.7s;
+  text-shadow: 0 4px 16px #e6394655, 0 1px 0 #232946;
+  letter-spacing: 2px;
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Add floating hearts animation for extra drama */
+.floating-heart {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+  z-index: 2000;
+  animation: floatUp 2.5s linear forwards;
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  80% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(-180px) scale(1.4) rotate(20deg); }
+}
